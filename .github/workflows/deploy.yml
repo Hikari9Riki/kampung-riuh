@@ -23,7 +23,7 @@ jobs:
       - run: npm run test
       - run: npm run build
         env:
-          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
+          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL || 'https://kampung-riuh.onrender.com' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

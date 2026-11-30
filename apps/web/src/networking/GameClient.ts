@@ -39,6 +39,8 @@ export interface ClientCallbacks {
   }) => void;
 }
 
+const DEFAULT_RENDER_SERVER_URL = 'https://kampung-riuh.onrender.com';
+
 export class GameClient {
   private socket: Socket | null = null;
   private pingTimer: number | null = null;
@@ -63,22 +65,42 @@ export class GameClient {
   constructor(private readonly callbacks: ClientCallbacks) {}
 
   public getCandidateServerUrls(): string[] {
-    const envUrl = (import.meta.env.VITE_SERVER_URL as string | undefined)?.trim();
+    const envUrl = (import.meta.env.VITE_SERVER_URL as string | undefined)?.trim().replace(/\/+$/, '');
     if (envUrl) return [envUrl];
+
+    const host = window.location.hostname || '';
+    const isLocalHost =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.startsWith('192.168.') ||
+      host.startsWith('10.') ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+
+    if (host.endsWith('github.io') || (window.location.protocol === 'https:' && !isLocalHost)) {
+      return [DEFAULT_RENDER_SERVER_URL];
+    }
+
     const list = [window.location.origin];
-    if (window.location.protocol === 'http:' && window.location.hostname) {
-      const direct = `http://${window.location.hostname}:3002`;
+    if (window.location.protocol === 'http:' && host) {
+      const direct = `http://${host}:3002`;
       if (!list.includes(direct)) list.push(direct);
+    }
+    if (!list.includes(DEFAULT_RENDER_SERVER_URL)) {
+      list.push(DEFAULT_RENDER_SERVER_URL);
     }
     return list;
   }
 
   private tryConnectUrl(url: string): Promise<boolean> {
+    const isRemoteRender = url.includes('onrender.com');
+    const connectTimeoutMs = isRemoteRender ? 20000 : 5500;
+    const hardFailMs = isRemoteRender ? 25000 : 5800;
+
     return new Promise((resolve) => {
       const sock = io(url, {
         path: '/socket.io',
         transports: ['polling', 'websocket'],
-        timeout: 5500,
+        timeout: connectTimeoutMs,
         reconnection: true,
         reconnectionAttempts: 8,
       });
@@ -90,7 +112,7 @@ export class GameClient {
           sock.disconnect();
           resolve(false);
         }
-      }, 5800);
+      }, hardFailMs);
 
       sock.on('connect', () => {
         window.clearTimeout(failTimer);
