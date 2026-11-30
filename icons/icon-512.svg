@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="84" fill="#1e3c24"/>
+  <rect x="36" y="36" width="440" height="440" rx="56" fill="#2d6a36" stroke="#f1c40f" stroke-width="14"/>
+  <rect x="86" y="106" width="76" height="76" fill="#E74C3C" stroke="#1a1c2c" stroke-width="8"/>
+  <rect x="174" y="106" width="76" height="76" fill="#3498DB" stroke="#1a1c2c" stroke-width="8"/>
+  <rect x="262" y="106" width="76" height="76" fill="#F1C40F" stroke="#1a1c2c" stroke-width="8"/>
+  <rect x="350" y="106" width="76" height="76" fill="#2ECC71" stroke="#1a1c2c" stroke-width="8"/>
+  <text x="256" y="294" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="68" fill="#fff8e7">KAMPUNG</text>
+  <text x="256" y="384" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="84" fill="#f1c40f">RIUH!</text>
+</svg>
