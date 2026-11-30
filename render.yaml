@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kampung-riuh-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run server
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 3002
+      - key: CORS_ORIGIN
+        sync: false
